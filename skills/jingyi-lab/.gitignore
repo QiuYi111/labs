@@ -1,0 +1,7 @@
+todo.json
+done.json
+trends.jsonl
+exec-logs/
+*.pyc
+__pycache__/
+checklist.json

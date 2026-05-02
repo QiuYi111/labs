@@ -1,0 +1,51 @@
+{
+  "services": [
+    {
+      "name": "docker",
+      "category": "runtime",
+      "check": "systemctl is-active docker"
+    },
+    {
+      "name": "evermemos",
+      "category": "app",
+      "check": "systemctl is-active evermemos.service"
+    },
+    {
+      "name": "clash-verge-service",
+      "category": "network",
+      "check": "systemctl is-active clash-verge-service"
+    },
+    {
+      "name": "nvidia-persistenced",
+      "category": "gpu",
+      "check": "systemctl is-active nvidia-persistenced"
+    },
+    {
+      "name": "caffeine",
+      "category": "stability",
+      "check": "systemctl is-active caffeine"
+    },
+    {
+      "name": "gpu1-disable",
+      "category": "stability",
+      "check": "systemctl is-active gpu1-disable"
+    },
+    {
+      "name": "tailscaled",
+      "category": "network",
+      "check": "systemctl is-active tailscaled"
+    }
+  ],
+  "docker_containers": [
+    {
+      "name": "memsys-elasticsearch",
+      "filter": "name=memsys",
+      "health": "{{.Status}}"
+    }
+  ],
+  "gpu_query": "nvidia-smi --query-gpu=name,temperature.gpu,power.draw,power.limit --format=csv,noheader",
+  "disk_mounts": [
+    "/mnt/data",
+    "/mnt/nas"
+  ]
+}
